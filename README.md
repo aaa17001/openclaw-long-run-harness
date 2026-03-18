@@ -1,12 +1,10 @@
 # long-run-harness
 
-OpenClaw 长期运行 Agent 框架 - 让 AI 能够可靠地执行跨越多小时/多天的复杂任务
+OpenClaw 长期运行 Agent 框架
 
 ## 📖 背景
 
-基于 Anthropic 的研究：[Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
-
-核心洞察：通过**初始化 Agent + 增量进度 Agent**的双层架构，解决长期运行中的上下文丢失问题。
+基于 Anthropic 研究：[Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 
 ## 🎯 解决的问题
 
@@ -27,38 +25,9 @@ OpenClaw 长期运行 Agent 框架 - 让 AI 能够可靠地执行跨越多小时
 ## 📦 安装
 
 ```bash
-# 克隆技能
 cd ~/.openclaw/skills
 git clone https://github.com/aaa17001/openclaw-long-run-harness.git
-
-# 启用技能
 openclaw skill enable long-run-harness
-```
-
-## 🚀 使用
-
-### 自动触发
-
-当检测到复杂任务时自动启用：
-- 任务预估 > 3 个 tool call
-- 用户说"长期任务"、"多步骤"
-- 复杂开发任务
-
-### 手动触发
-
-```bash
-/openclaw long-run-harness <任务描述>
-```
-
-## 📁 项目结构
-
-```
-.long-run/
-├── feature-list.json    # 功能清单（JSON）
-├── progress.md          # 进度日志
-└── session-log.md       # Session 详细日志
-
-init.sh                  # 环境启动脚本
 ```
 
 ## 📝 开发日志
@@ -66,15 +35,36 @@ init.sh                  # 环境启动脚本
 | Session | 日期 | 完成内容 | 状态 |
 |---------|------|----------|------|
 | 1 | 2026-03-18 11:40 | 技能框架创建 | ✅ |
-| 2 | 2026-03-18 11:50 | GitHub 仓库创建并推送 | ✅ |
-| 3 | - | 功能测试和优化 | ⏳ |
+| 2 | 2026-03-18 11:50 | GitHub 推送 | ✅ |
+| 3 | 2026-03-18 12:37 | 技能测试 | ✅ |
+
+### Session 3 测试结果
+
+**测试场景**: 创建待办事项应用
+
+**测试结果**: ✅ 成功
+
+**完成内容**:
+- ✅ 创建项目结构 (.long-run/, src/, tests/)
+- ✅ 生成 feature-list.json (3 个功能点)
+- ✅ 编写 init.sh 启动脚本
+- ✅ 创建 progress.md 进度日志
+- ✅ Git 初始化并提交
+
+**输出验证**:
+```
+✅ 初始化完成！
+项目结构已创建
+功能清单：3 个功能点
+下一步：实现 feat-001
+```
+
+**下一步**:
+- 实现 Coding Agent 流程
+- 添加端到端测试
+- 优化提示词
 
 ## 🔗 相关资源
 
 - [Anthropic 研究原文](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
-- [Claude Code 示例](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
 - [OpenClaw 文档](https://docs.openclaw.ai)
-
-## 📄 License
-
-MIT
