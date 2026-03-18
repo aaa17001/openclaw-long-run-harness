@@ -1,0 +1,19 @@
+# 项目进度日志
+
+## 项目信息
+- **项目名称**: {{PROJECT_NAME}}
+- **创建时间**: {{TIMESTAMP}}
+- **总功能数**: {{TOTAL_FEATURES}}
+- **已完成**: {{COMPLETED}}
+
+## Session 日志
+
+### Session {{SESSION_NUMBER}} - {{DATE}}
+
+**目标**: 
+**完成情况**: 
+**遇到的问题**: 
+**下一步**: 
+
+---
+

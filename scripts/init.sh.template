@@ -1,0 +1,28 @@
+#!/bin/bash
+# 项目初始化脚本
+# 由 long-run-harness 技能自动生成
+
+set -e
+
+echo "🚀 启动开发环境..."
+
+# 安装依赖
+if [ -f "package.json" ]; then
+    echo "📦 安装 npm 依赖..."
+    npm install
+fi
+
+# 启动开发服务器
+if [ -f "package.json" ] && grep -q "dev" package.json; then
+    echo "🌐 启动开发服务器..."
+    npm run dev &
+    sleep 5
+fi
+
+# 运行基础测试
+echo "🧪 运行基础测试..."
+if [ -f ".long-run/verify.sh" ]; then
+    bash .long-run/verify.sh
+fi
+
+echo "✅ 环境就绪！"

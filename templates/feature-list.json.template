@@ -1,0 +1,18 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "created_at": "{{TIMESTAMP}}",
+  "features": [
+    {
+      "id": "feat-001",
+      "category": "functional",
+      "description": "基础功能",
+      "steps": [
+        "步骤 1",
+        "步骤 2"
+      ],
+      "passes": false,
+      "priority": "high",
+      "completed_at": null
+    }
+  ]
+}
